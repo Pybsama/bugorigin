@@ -1,0 +1,5 @@
+{
+	"name": "@bugorigin/cli",
+	"private": true,
+	"type": "module"
+}
