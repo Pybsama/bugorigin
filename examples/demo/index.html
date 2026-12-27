@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Fieldwork · Store</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:20px Arial;color:#1f2725;background:#f6f5f0}header,main{max-width:1120px;margin:auto}header{height:105px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d5d6cc}b{font-size:29px;letter-spacing:-1px}button,input{font:inherit;border:0;border-radius:8px;padding:14px 22px}button{background:#20332e;color:white;cursor:pointer}main{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:52px 0}.art{background:#d6dfcd;border-radius:22px;display:grid;place-items:center;position:relative;height:538px}.art span{position:absolute;left:34px;bottom:30px;font:16px monospace}h1{font-size:44px;letter-spacing:-2px;margin:12px 0}article{padding:18px 4px}small{font:16px monospace;color:#526960}p{display:flex;justify-content:space-between;margin:26px 0}form{display:flex;gap:12px;margin:30px 0}input{width:100%;border:1px solid #d0d5cf}footer{display:flex;justify-content:space-between;border-top:1px solid #c5cdc3;margin-top:30px;padding:24px 0;font-size:32px;font-weight:bold}output{color:#176247}dialog{border:none;border-radius:16px;padding:42px}
+</style>
+<header><b>◩ &nbsp;Fieldwork</b><div>Objects &nbsp; / &nbsp; Audio</div><button data-testid="cart" onclick="intro.hidden=true;bag.hidden=false">Bag (1)</button></header>
+<main><div class="art"><svg viewBox="0 0 480 480" width="460" aria-label="Studio headphones"><ellipse cx="244" cy="413" rx="120" ry="12" fill="#b9c7af"/><g transform="rotate(-17 240 240)" stroke="#22332f" fill="none"><path d="M92 271 V196 A148 148 0 0 1 388 196 V271" stroke-width="24"/><path d="M92 193 A148 148 0 0 1 388 193" stroke-width="48"/><path d="M82 187 A158 158 0 0 1 398 187" stroke="#51645e" stroke-width="6"/><g id="ear"><rect x="64" y="221" width="90" height="162" rx="42" fill="#53645f" stroke-width="6"/><rect x="119" y="205" width="60" height="194" rx="30" fill="#21302b"/><rect x="73" y="249" width="33" height="107" rx="16" fill="#c0cbc1"/><circle cx="90" cy="275" r="7" fill="#fa7138"/></g><use href="#ear" transform="translate(480) scale(-1 1)"/></g></svg><span>FW  /  01 &nbsp; · &nbsp; MOSS</span></div>
+<article id="intro"><small>FIELDWORK AUDIO</small><h1>Studio One</h1><p>Closed-back headphones</p><p>$120.00</p><button onclick="details.showModal()">More details</button><p id="count"></p></article>
+<article id="bag" hidden><small>CHECKOUT &nbsp; / &nbsp; 01</small><h1>Your bag</h1><p>Studio One &nbsp; × 1 <span>$120.00</span></p><form><input data-testid="code" aria-label="Promo code" placeholder="Promo code"><button>Apply</button></form><p>Shipping <span>Free</span></p><p id="message">Enter a promo code</p><footer>Total <output data-testid="total">$120.00</output></footer></article></main>
+<dialog id="details">40 mm drivers · 240 g &nbsp; <button onclick="details.close()">Close</button></dialog>
+<script src="/price.js"></script><script>
+fetch('/catalog.json').then(r=>r.json()).then(items=>count.textContent=items.length+' objects in collection')
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault()
+ if(document.querySelector('input').value!=='SAVE20')return
+ message.textContent='✓ SAVE20 applied · 20% off'
+ document.querySelector('output').textContent='$'+checkout(120,20).toFixed(2)
+}
+</script></html>
